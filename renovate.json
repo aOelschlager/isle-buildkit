@@ -174,14 +174,19 @@
       "matchStrings": [
         "pkgver=(?<currentValue>8\\.4\\.[0-9]+)"
       ],
-      "datasourceTemplate": "github-tags",
-      "packageNameTemplate": "php/php-src",
+      "datasourceTemplate": "custom.php84",
       "depNameTemplate": "php84-source",
-      "extractVersionTemplate": "^php-(?<version>8\\.4\\.[0-9]+)$",
       "versioningTemplate": "semver"
     }
   ],
   "customDatasources": {
+    "php84": {
+      "defaultRegistryUrlTemplate": "https://www.php.net/releases/index.php?json&version=8.4",
+      "format": "json",
+      "transformTemplates": [
+        "{ \"releases\": [{ \"version\": version }] }"
+      ]
+    },
     "apache-downloads": {
       "defaultRegistryUrlTemplate": "https://downloads.apache.org/{{ packageName }}/",
       "format": "html",
